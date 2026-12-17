@@ -1,0 +1,6 @@
+{
+  "name": "REDLINE",
+  "description": "A daily pixel-art push-your-luck trivia game. Guess close to the limit without blowing past it.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

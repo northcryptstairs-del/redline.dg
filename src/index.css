@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-pixel: "Silkscreen", monospace;
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #0e111b;
+    color: #f4f1ea;
+    background-image:
+      linear-gradient(to right, rgba(54, 65, 94, 0.14) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(54, 65, 94, 0.14) 1px, transparent 1px);
+    background-size: 24px 24px;
+    min-height: 100vh;
+  }
+}
+
+.font-pixel {
+  font-family: var(--font-pixel);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.pixel-panel {
+  background-color: #181e2e;
+  border: 2px solid #36415e;
+  box-shadow: 4px 4px 0px #06080e;
+}
+
+.pixel-panel-dark {
+  background-color: #121725;
+  border: 2px solid #2b354f;
+  box-shadow: 4px 4px 0px #06080e;
+}
+
+.pixel-btn {
+  border: 2px solid #06080e;
+  box-shadow: 3px 3px 0px #06080e;
+  transition: transform 80ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 80ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+
+.pixel-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #06080e;
+}
+
+.pixel-btn:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #06080e;
+}
+
+.pixel-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.pixel-canvas {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+@keyframes pixel-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.animate-pixel-shake {
+  animation: pixel-shake 260ms steps(2, end);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pixel-shake {
+    animation: none;
+  }
+  .pixel-btn {
+    transition: none;
+  }
+}
